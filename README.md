@@ -41,6 +41,6 @@ Bad input does not crash it. If the address is not a valid IPv4 address, or the 
 
 - The prefix length and the subnet mask are the same information written two ways. A `/24` is 24 ones followed by eight zeros, which is `255.255.255.0`.
 - The first address in a block is the network address and the last one is the broadcast address, so a normal subnet has two fewer usable addresses than it has addresses.
-- `/31` and `/32` break that rule, and it took me a while to see why.
+- `/31` and `/32` break that rule.
 - Checking input before using it is the difference between a script that works and one that dies on a typo.
-- Python's `ipaddress` module does the math for me. I used it, but I worked a few subnets out by hand first, so I could tell when the script was wrong.
+- Python's `ipaddress` module does the math, so the script is mostly input handling and printing.
